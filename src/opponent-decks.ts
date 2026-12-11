@@ -3,7 +3,7 @@ import { properties } from './deck-note-format';
 import { readNoteSection, writeNoteSection } from './note-sections';
 import { ensureFolder } from './vault-folders';
 
-export const opponentsFolder = 'EDH/Opponents';
+export const opponentsFolder = 'Cluestone/Opponents';
 
 export interface OpponentDeck {
 	owner: string;

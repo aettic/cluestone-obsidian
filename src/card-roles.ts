@@ -12,7 +12,7 @@ export const cardRoles = [
 ] as const;
 export type CardRole = typeof cardRoles[number]['id'];
 
-const folder = 'EDH/Assets';
+const folder = 'Cluestone/Assets';
 const path = `${folder}/Card roles.json`;
 const maxAge = 30 * 24 * 60 * 60 * 1000;
 

@@ -5,7 +5,7 @@ import { printingKey, readDeckNote } from './legacy-deck-note';
 import { ensureCardNotes, notesIn, readCardNotes } from './vault-card-notes';
 import { deckFolderName, decksFolder, ensureFolder } from './vault-folders';
 
-const backupFolder = 'EDH/Assets/Deck Backups';
+const backupFolder = 'Cluestone/Assets/Deck Backups';
 
 export async function migrateDeckNotes(vault: Vault, legacy: Deck[]): Promise<void> {
 	const root = await ensureFolder(vault, decksFolder);

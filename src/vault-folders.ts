@@ -1,7 +1,7 @@
 import { TFolder, type Vault } from 'obsidian';
 
-export const decksFolder = 'EDH/Decks';
-export const imagesFolder = 'EDH/Assets/Images';
+export const decksFolder = 'Cluestone/Deck';
+export const imagesFolder = 'Cluestone/Assets/Images';
 
 export async function ensureFolder(vault: Vault, path: string): Promise<TFolder> {
 	const current = vault.getAbstractFileByPath(path);
