@@ -46,7 +46,7 @@ export function showCluestoneSpotlight(
 		const note = file instanceof TFile ? await app.vault.cachedRead(file).catch(() => undefined) : undefined;
 		if (version !== drawVersion || !body.isConnected) return;
 		const source = (note && readNoteSection(note, 'Card text')) || card.printing.cardText;
-		const panel = body.ownerDocument.createElement('div');
+		const panel = createDiv();
 		panel.addClass('edh-spotlight-card');
 		const art = panel.createDiv({ cls: 'edh-spotlight-art edh-deck-cover' });
 		const deckPath = deck.notePath;

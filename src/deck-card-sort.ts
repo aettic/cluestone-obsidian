@@ -22,7 +22,7 @@ export function inferCardColors(name: string, manaCost?: string, text?: string):
 	const names = name.toLowerCase().split(' // ');
 	const colorLine = lines.map(line => line.toLowerCase()).find(line =>
 		line.startsWith('this card is ') || names.some(face => line.startsWith(`${face} is `)));
-	const description = colorLine?.split(' is ').at(-1)?.match(/^(?:(?:white|blue|black|red|green|colorless)(?:,?\s+and\s+|,\s+|\s+or\s+)?)+(?=\.|\s*$)/)?.[0];
+	const description = colorLine?.split(' is ').pop()?.match(/^(?:(?:white|blue|black|red|green|colorless)(?:,?\s+and\s+|,\s+|\s+or\s+)?)+(?=\.|\s*$)/)?.[0];
 	return description ? colors.flatMap(([code, label]) => new RegExp(`\\b${label}\\b`, 'i').test(description) ? [code] : []) : [];
 }
 

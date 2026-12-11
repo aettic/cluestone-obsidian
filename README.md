@@ -1,6 +1,6 @@
 # Cluestone
 
-Cluestone is a place to manage your Magic: The Gathering Commander decks right from your Obsidian Vault. Create deck lists, track life points during a game at the table, and then record how the game went, what you learned, and what changes (if any) you may want to make to the deck. Cluestone supports deck building, as well as maintaining existing decks, playtesting or goldfishing your decks, and even tracking how your opponents' decks stack up against yours. Record wins and losses, and see your stats over time.
+Cluestone is an unofficial platform for managing your Magic: The Gathering Commander decks right from your Obsidian Vault. Create deck lists, track life points during a game at the table, and then record how the game went, what you learned, and what changes (if any) you may want to make to the deck. Cluestone supports deck building, as well as maintaining existing decks, playtesting or goldfishing your decks, and even tracking how your opponents' decks stack up against yours. Record wins and losses, and see your stats over time.
 
 ## A tour of Cluestone
 

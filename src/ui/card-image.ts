@@ -58,7 +58,7 @@ export function showCardImage(
 				image.hidden = false;
 				fallback.hidden = true;
 				if (previousSrc && previousSrc !== src) {
-					const previous = frame.ownerDocument.createElement('img');
+					const previous = createEl('img');
 					previous.src = previousSrc;
 					previous.alt = '';
 					animateCardFlip(frame, previous, image);

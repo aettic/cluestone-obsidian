@@ -70,9 +70,11 @@ export async function showCluestoneActivity(
 	}
 	if (finished) {
 		const { deck, file, session, observations } = finished;
-		const ended = moment(session.endedAt);
-		items.push({ timestamp: ended.isValid() ? ended.valueOf() : file.stat.mtime, render: () => {
-			const content = tile(deck, session.deck, 'Last finished playtest', 'check', ended.format('ll'),
+		const endedAt = Date.parse(session.endedAt ?? '');
+		const timestamp = Number.isFinite(endedAt) ? endedAt : file.stat.mtime;
+		const date = new Date(timestamp).toLocaleDateString(undefined, { dateStyle: 'medium' });
+		items.push({ timestamp, render: () => {
+			const content = tile(deck, session.deck, 'Last finished playtest', 'check', date,
 				() => { void openPlaytest(deck.path, file); });
 			const excerpt = observations.replace(/!?\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,
 				(_match: string, path: string, alias?: string) => alias ?? path.split('/').at(-1) ?? path).replace(/\s+/g, ' ').trim();

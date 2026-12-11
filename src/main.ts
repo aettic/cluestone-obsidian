@@ -207,7 +207,7 @@ export default class Cluestone extends Plugin {
 			}
 		};
 		this.addRibbonIcon('layers', 'Cluestone', () => { void openHome(); });
-		this.addCommand({ id: 'open-cluestone-home', name: 'Open Cluestone home', callback: () => { void openHome(); } });
+		this.addCommand({ id: 'open-home', name: 'Open home', callback: () => { void openHome(); } });
 		this.addCommand({ id: 'open-playtest-sessions', name: 'Open playtest sessions', callback: () => { void openPlaytestSessions(); } });
 		this.addCommand({ id: 'open-deck-manager', name: 'Open deck manager', callback: () => { void open(); } });
 		this.addCommand({ id: 'open-opponent-decks', name: 'Open opponent decks', callback: () => { void openOpponents(); } });

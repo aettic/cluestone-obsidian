@@ -1,4 +1,4 @@
-import { moment, setIcon, type App, type TFile } from 'obsidian';
+import { setIcon, type App, type TFile } from 'obsidian';
 import { goldfishNotes, readGoldfish } from '../goldfish-notes';
 import { seatDeck, seatDeckFiles } from '../life-seat-decks';
 import type { Deck } from '../decks';
@@ -18,6 +18,8 @@ export function showGoldfishSessions(
 		return sessions.length ? [{ deck, sessions }] : [];
 	});
 	const layout = container.createDiv({ cls: 'edh-goldfish-session-layout' });
+	layout.toggleClass('has-two-groups', groups.length >= 2);
+	layout.toggleClass('has-three-groups', groups.length >= 3);
 	layout.createEl('h3', { cls: 'edh-collection-label', text: 'Playtest sessions' });
 	if (!groups.length) {
 		layout.createEl('p', { text: 'No playtest sessions yet.' });
@@ -40,8 +42,10 @@ export function showGoldfishSessions(
 			const row = entry.createEl('button', { cls: 'edh-opponent-deck', attr: { type: 'button' } });
 			const details = row.createSpan({ cls: 'edh-opponent-deck-details' });
 			const turn = details.createEl('strong', { text: 'Loading session…' });
-			const created = moment.utc(file.basename.slice(0, 23), 'YYYY-MM-DD[T]HH-mm-ss-SSS', true);
-			const date = (created.isValid() ? created.local() : moment(file.stat.ctime)).format('lll');
+			const isoDate = /^(\d{4}-\d{2}-\d{2}T\d{2})-(\d{2})-(\d{2})-(\d{3})/.exec(file.basename);
+			const created = isoDate ? Date.parse(`${isoDate[1]}:${isoDate[2]}:${isoDate[3]}.${isoDate[4]}Z`) : NaN;
+			const date = new Date(Number.isFinite(created) ? created : file.stat.ctime)
+				.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 			details.createEl('small', { text: date });
 			const trash = toolbarIcon(entry, 'trash-2', `Delete session from ${date}`);
 			trash.addClass('edh-goldfish-session-trash');

@@ -30,7 +30,7 @@ export function parseCardRules(source: string, cardName: string): CardRulesFace[
 		const rules = lines.slice(start + 2, end).filter(Boolean);
 		// Keep custom Markdown in Obsidian's renderer.
 		if (rules.some(line => /\[|`|^#{1,6}\s|^[-*>]\s|\*\*|<\w/.test(line))) return;
-		const last = rules.at(-1);
+		const last = rules[rules.length - 1];
 		const stats = last && /^(?:[\d*+−-]+\s*\/\s*[\d*+−-]+|(?:Loyalty|Defense):\s*\S+)$/.test(last) ? rules.pop() : undefined;
 		faces.push({ name, cost, type, rules, stats });
 		start = end;

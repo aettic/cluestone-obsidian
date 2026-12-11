@@ -109,7 +109,7 @@ export class CardEditor extends CluestoneModal {
 				prints.createSpan({ text: 'Choose a printing' });
 				prints.onclick = () => {
 					closePrintingFilter();
-					printingFilter = results.ownerDocument.createElement('form');
+					printingFilter = createEl('form');
 					printingFilter.addClass('edh-search');
 					results.before(printingFilter);
 					const field = printingFilter.createDiv({ cls: 'edh-card-search-field' });

@@ -56,7 +56,7 @@ export function showDeckArtworkPicker(
 				const art = await images.getArtFile(printing);
 				if (!preview.isConnected) return;
 				if (!art) throw new Error('Could not save the artwork.');
-				const file = scheme ? await schemeDeckArtwork(app.vault, art, preview.ownerDocument).catch(() => art) : art;
+				const file = scheme ? await schemeDeckArtwork(app.vault, art).catch(() => art) : art;
 				if (preview.isConnected) selectArtwork(file);
 			} catch (error) {
 				if (preview.isConnected) status.setText(error instanceof Error ? error.message : 'Could not save the artwork.');

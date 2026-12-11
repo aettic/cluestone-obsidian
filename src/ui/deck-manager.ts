@@ -517,7 +517,8 @@ export class DeckManager extends ItemView {
 			this.editor = new NewDeckModal(this.app, this.api, scryfallEnabled,
 				() => this.store.update(data => { data.scryfallEnabled = true; }), async newDeck => {
 					await this.store.update(data => { data.decks.push(newDeck); });
-					const created = this.store.data.decks.at(-1);
+					const { decks } = this.store.data;
+					const created = decks[decks.length - 1];
 					if (this.active && created?.notePath) await this.navigate(created.notePath);
 				});
 			this.editor.open();

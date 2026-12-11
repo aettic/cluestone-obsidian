@@ -23,10 +23,10 @@ export function flipHoveredCard(document: Document, event: KeyboardEvent): void 
 	const editable = 'input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"]';
 	if (document.activeElement?.closest(editable)) return;
 	if (document.activeElement?.matches('.edh-goldfish-mat > .edh-goldfish-card:focus-visible')) return;
-	const hovered = Array.from(document.querySelectorAll<HTMLElement>('[data-edh-flip-host]:hover')).at(-1);
+	const hovered = Array.from(document.querySelectorAll<HTMLElement>('[data-edh-flip-host]:hover')).pop();
 	if (!hovered) return;
 	const modals = Array.from(document.querySelectorAll('.modal-container')).filter(modal => modal.getClientRects().length);
-	const modal = modals.at(-1);
+	const modal = modals[modals.length - 1];
 	if (modal && !modal.contains(hovered)) return;
 	const control = flipControls.get(hovered);
 	if (!control || (typeof control === 'function' ? hovered : control).closest('[inert], [hidden], :disabled')) return;

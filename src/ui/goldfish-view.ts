@@ -951,13 +951,13 @@ export class GoldfishView extends ItemView {
 	private updatePiles(piles: HTMLElement, position: GoldfishPosition, previous?: GoldfishPosition): void {
 		for (const zone of ['graveyard', 'exile', 'library', 'command'] as const) {
 			const cards = position.zones[zone];
-			const top = zone === 'library' ? cards[0] : cards.at(-1);
+			const top = zone === 'library' ? cards[0] : cards[cards.length - 1];
 			const before = previous?.zones[zone];
 			const old = piles.querySelector<HTMLElement>(`[data-goldfish-zone="${zone}"]`);
 			const revealed = zone === 'library' && !!top
 				&& (position.revealLibraryTop === true || position.revealedLibraryCard === top.id);
 			if (old && old.classList.contains('is-library-revealed') === revealed && before?.length === cards.length
-				&& JSON.stringify(zone === 'library' ? before[0] : before.at(-1)) === JSON.stringify(top)) continue;
+				&& JSON.stringify(zone === 'library' ? before[0] : before[before.length - 1]) === JSON.stringify(top)) continue;
 			const previousButton = old?.querySelector<HTMLButtonElement>('button.edh-goldfish-card');
 			const pile = piles.createDiv({ cls: 'edh-goldfish-pile', attr: { 'data-goldfish-zone': zone } });
 			if (old) old.replaceWith(pile);
@@ -966,7 +966,7 @@ export class GoldfishView extends ItemView {
 			const browse = tile ?? pile.createEl('button', {
 				cls: 'edh-goldfish-card edh-goldfish-empty-pile', attr: { type: 'button' },
 			});
-			const oldTop = before?.at(-1);
+			const oldTop = before?.[before.length - 1];
 			if (zone !== 'library' && tile && previousButton && oldTop && top?.id === oldTop.id && top.back !== oldTop.back) {
 				animateGoldfishFlip(previousButton, tile);
 			}

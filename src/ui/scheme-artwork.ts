@@ -1,11 +1,11 @@
 import { TFile, type Vault } from 'obsidian';
 
-export async function schemeDeckArtwork(vault: Vault, art: TFile, document: Document): Promise<TFile> {
+export async function schemeDeckArtwork(vault: Vault, art: TFile): Promise<TFile> {
 	const path = `${art.path.slice(0, art.path.lastIndexOf('.'))}-scheme-cover.jpg`;
 	const existing = vault.getAbstractFileByPath(path);
 	if (existing instanceof TFile) return existing;
 
-	const image = document.createElement('img');
+	const image = createEl('img');
 	image.src = vault.getResourcePath(art);
 	await image.decode();
 	const width = image.naturalWidth;
@@ -13,7 +13,7 @@ export async function schemeDeckArtwork(vault: Vault, art: TFile, document: Docu
 	if (height === image.naturalHeight) return art;
 
 	// Scheme artwork is taller than most card art. Keep its full width and frame the upper portion.
-	const canvas = document.createElement('canvas');
+	const canvas = createEl('canvas');
 	canvas.width = width;
 	canvas.height = height;
 	const context = canvas.getContext('2d');

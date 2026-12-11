@@ -167,11 +167,11 @@ span.edh-list-mana-number {
 }
 .edh-card-status-tab::before {
 	inset: -5px auto auto 0;
-	clip-path: polygon(100% 0, 100% 100%, 0 100%);
+	background: linear-gradient(to bottom right, transparent 50%, color-mix(in srgb, var(--edh-status-tab-color) 78%, black) 50%);
 }
 .edh-card-quantity::before {
 	inset: auto 0 -5px auto;
-	clip-path: polygon(0 0, 100% 0, 0 100%);
+	background: linear-gradient(to bottom right, color-mix(in srgb, var(--edh-status-tab-color) 78%, black) 50%, transparent 50%);
 }
 .edh-card-status-tab svg {
 	width: 14px;
@@ -560,7 +560,6 @@ span.edh-list-mana-number {
 	margin: 0;
 	padding: 0;
 	overflow: hidden;
-	clip-path: inset(50%);
 }
 .edh-card-details {
 	display: grid;
@@ -1224,7 +1223,9 @@ span.edh-list-mana-number {
 	background: var(--background-primary);
 }
 .edh-opponent-mosaic {
-	columns: 295px var(--edh-opponent-columns, 3);
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 295px), 1fr));
+	align-items: start;
 	column-gap: 16px;
 }
 .edh-opponent-layout {
@@ -2019,7 +2020,15 @@ span.edh-list-mana-number {
 	visibility: hidden;
 }
 .edh-life-fullscreen > .edh-deck-toolbar {
-	display: contents;
+	position: absolute;
+	inline-size: 0;
+	block-size: 0;
+	min-block-size: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+	backdrop-filter: none;
 }
 .edh-life-fullscreen > .edh-deck-toolbar > :not(.edh-life-fullscreen-toggle) {
 	display: none;
@@ -2703,7 +2712,6 @@ span.edh-list-mana-number {
 	width: 1px;
 	height: 1px;
 	overflow: hidden;
-	clip-path: inset(50%);
 }
 .edh-die-percentile-result {
 	display: block;
@@ -2981,7 +2989,6 @@ button:is(.edh-goldfish-stop, .edh-goldfish-end-discard):focus-visible {
 	width: 1px;
 	height: 1px;
 	overflow: hidden;
-	clip-path: inset(50%);
 	white-space: nowrap;
 }
 .edh-goldfish-card-row {
@@ -3570,27 +3577,29 @@ body:has(.edh-goldfish-card.is-alt-preview) .tooltip {
 	container: edh-playtest-sessions / inline-size;
 }
 .edh-goldfish-session-mosaic {
+	display: grid;
+	align-items: start;
 	column-gap: 16px;
 }
 .edh-goldfish-session-mosaic > .edh-opponent-card-slot {
 	min-width: 0;
 }
 @container edh-collection (min-width: 900px) {
-	.edh-goldfish-view > .edh-goldfish-session-layout:has(.edh-goldfish-session-mosaic > :nth-child(2)) {
+	.edh-goldfish-view > .edh-goldfish-session-layout.has-two-groups {
 		max-inline-size: 696px;
 	}
-	.edh-goldfish-session-mosaic:has(> :nth-child(2)) {
-		column-count: 2;
+	.edh-goldfish-session-layout.has-two-groups .edh-goldfish-session-mosaic {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 /* Opponent decks fits three 295px tracks with two 16px gutters at 917px. */
 @container edh-collection (min-width: 917px) {
-	.edh-goldfish-view > .edh-goldfish-session-layout:has(.edh-goldfish-session-mosaic > :nth-child(3)) {
+	.edh-goldfish-view > .edh-goldfish-session-layout.has-three-groups {
 		width: 100%;
 		max-inline-size: var(--edh-three-column-width);
 	}
-	.edh-goldfish-session-mosaic:has(> :nth-child(3)) {
-		column-count: 3;
+	.edh-goldfish-session-layout.has-three-groups .edh-goldfish-session-mosaic {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
 	.edh-deck-grid:has(> .edh-deck-stack:nth-child(3):last-child) > .edh-deck-stack {
 		flex-basis: calc((var(--edh-three-column-width) - 32px) / 3);
@@ -3646,9 +3655,8 @@ body:has(.edh-goldfish-card.is-alt-preview) .tooltip {
 		margin-inline: var(--edh-toolbar-inline-inset);
 	}
 	:is(.edh-opponent-mosaic, .edh-goldfish-session-mosaic.edh-goldfish-session-mosaic) {
-		display: block;
+		grid-template-columns: minmax(0, 1fr);
 		max-inline-size: none;
-		columns: auto 1;
 		column-gap: 16px;
 	}
 	.edh-deck-grid {
@@ -3668,7 +3676,7 @@ body:has(.edh-goldfish-card.is-alt-preview) .tooltip {
 		flex-basis: calc((100% - 16px) / 2);
 	}
 	:is(.edh-opponent-mosaic, .edh-goldfish-session-mosaic.edh-goldfish-session-mosaic) {
-		column-count: 2;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 

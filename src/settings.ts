@@ -12,21 +12,38 @@ export class CluestoneSettings extends PluginSettingTab {
 	display(): void {
 		this.containerEl.addClass('edh-cluestone-settings');
 		this.containerEl.empty();
-		new Setting(this.containerEl)
-			.setName('Scryfall search and images')
-			.setDesc('Send card search queries and image requests to Scryfall when you use the deck manager.')
-			.addToggle(toggle => toggle.setValue(this.store.data.scryfallEnabled).onChange(async enabled => {
-				toggle.setDisabled(true);
-				try {
-					await this.store.update(data => { data.scryfallEnabled = enabled; });
-				} catch {
-					toggle.setValue(this.store.data.scryfallEnabled);
-					new Notice('Could not save Scryfall settings.');
-				} finally {
-					toggle.setDisabled(false);
-				}
-			}));
-		new Setting(this.containerEl).setName('Custom card tags').setHeading();
+		for (const { name, desc, render } of this.getSettingDefinitions()) {
+			const setting = new Setting(this.containerEl).setName(name);
+			if (desc) setting.setDesc(desc);
+			render(setting);
+		}
+	}
+
+	getSettingDefinitions(): { name: string; desc?: string; render: (setting: Setting) => void }[] {
+		return [{
+			name: 'Scryfall search and images',
+			desc: 'Send card search queries and image requests to Scryfall when you use the deck manager.',
+			render: setting => {
+				setting.addToggle(toggle => toggle.setValue(this.store.data.scryfallEnabled).onChange(async enabled => {
+					toggle.setDisabled(true);
+					try {
+						await this.store.update(data => { data.scryfallEnabled = enabled; });
+					} catch {
+						toggle.setValue(this.store.data.scryfallEnabled);
+						new Notice('Could not save Scryfall settings.');
+					} finally {
+						toggle.setDisabled(false);
+					}
+				}));
+			},
+		}, {
+			name: 'Custom card tags',
+			render: setting => this.renderCardTags(setting),
+		}];
+	}
+
+	private renderCardTags(heading: Setting): void {
+		heading.setHeading();
 		for (const tag of this.store.data.customCardStatuses) {
 			const row = new Setting(this.containerEl).setName(tag.label)
 				.addButton(button => button.setButtonText('Edit').onClick(() => this.editTag(tag)));
@@ -120,7 +137,11 @@ export class CluestoneSettings extends PluginSettingTab {
 					else data.customCardStatuses[index] = next;
 				});
 				modal.close();
-				if (this.containerEl.isConnected) this.display();
+				if (this.containerEl.isConnected) {
+					const update = (this as PluginSettingTab & { update?: () => void }).update;
+					if (typeof update === 'function') update.call(this);
+					else this.display();
+				}
 				this.onTagsChanged();
 			} catch {
 				new Notice('Could not save the card tag.');
