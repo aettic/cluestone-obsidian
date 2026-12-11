@@ -1,7 +1,7 @@
 {
 	"id": "cluestone",
 	"name": "Cluestone",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"author": "Taylor Bell (aettic)",
 	"minAppVersion": "1.7.2",
 	"description": "Manage Magic Commander decks with exact card printings and a Scryfall image gallery.",
