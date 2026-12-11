@@ -103,7 +103,7 @@ export class DeckStore {
 	constructor(raw: Partial<DeckData> | null, private write: (data: DeckData, previous: DeckData) => Promise<void>) {
 		this.data = {
 			decks: Array.isArray(raw?.decks) ? raw.decks : [],
-			scryfallEnabled: raw?.scryfallEnabled === true,
+			scryfallEnabled: raw?.scryfallEnabled !== false,
 			customCardStatuses: readCustomCardStatuses(raw?.customCardStatuses),
 		};
 	}

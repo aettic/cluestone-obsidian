@@ -55,7 +55,7 @@ export async function seatArtwork(
 	}
 	const note = await app.vault.read(file);
 	const { commander, artwork } = properties(note);
-	const name = Array.isArray(commander) ? commander[0] : commander;
+	const name: unknown = Array.isArray(commander) ? commander[0] : commander;
 	const image = typeof artwork === 'string' ? deckArtworkFile(app, { artwork, notePath: path }) : undefined;
 	if (image) return app.vault.getResourcePath(image);
 	if (path.startsWith(`${decksFolder}/`) && file.parent) {

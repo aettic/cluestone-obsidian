@@ -59,7 +59,7 @@ export function readOpponentDeck(file: TFile, note: string): OpponentDeck {
 
 function noteName(name: string, label: string): string {
 	const value = name.trim();
-	if (!value || /^[.]|[.]$|[<>:"/\\|?*#[\]^]|[\x00-\x1f]/.test(value)) {
+	if (!value || /^[.]|[.]$|[<>:"/\\|?*#[\]^]/.test(value) || Array.from(value).some(character => character < ' ')) {
 		throw new Error(`Enter a valid ${label} without slashes or special filename characters.`);
 	}
 	return value;

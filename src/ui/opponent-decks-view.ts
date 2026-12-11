@@ -121,7 +121,7 @@ export class OpponentDecksView extends ItemView {
 		}
 		const legacyNotes = notes.filter(note => note.hasTags);
 		void Promise.allSettled(legacyNotes.map(({ file }) =>
-			this.app.fileManager.processFrontMatter(file, fields => { delete fields.tags; }))).then(results => {
+			this.app.fileManager.processFrontMatter(file, (fields: Record<string, unknown>) => { delete fields.tags; }))).then(results => {
 			if (this.active && request === this.request && results.some(result => result.status === 'rejected')) {
 				new Notice('Could not remove tags from some opponent deck notes.');
 			}
@@ -149,7 +149,7 @@ export class OpponentDecksView extends ItemView {
 				return;
 			}
 			const opacity = view.getComputedStyle(overlay).opacity;
-			overlay.style.animation = 'none';
+			overlay.addClass('is-closing');
 			const fadeOut = overlay.animate([{ opacity }, { opacity: 0 }], {
 				duration: 180, easing: 'ease-out', fill: 'forwards',
 			});

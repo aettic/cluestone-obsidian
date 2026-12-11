@@ -32,7 +32,7 @@ export function showCluestoneSpotlight(
 	header.createEl('h2', { text: 'Card spotlight' });
 	const reroll = toolbarIcon(header, 'shuffle', 'Show another card');
 	reroll.disabled = pool.length < 2;
-	const body = container.createDiv();
+	const body = container.createDiv({ cls: 'edh-spotlight-body' });
 	let previous = -1;
 	let drawVersion = 0;
 	const draw = async () => {
@@ -116,7 +116,7 @@ export function showCluestoneSpotlight(
 		if (page) {
 			const spaceBelow = page.scrollHeight - page.clientHeight - scrollTop;
 			const minHeight = scrollTop > 0 ? Math.max(0, Math.ceil(body.getBoundingClientRect().height - spaceBelow)) : 0;
-			body.setCssProps({ 'min-height': `${minHeight}px` });
+			body.setCssProps({ '--edh-spotlight-min-height': `${minHeight}px` });
 		}
 		body.replaceChildren(panel);
 		void showArt().catch(() => {});

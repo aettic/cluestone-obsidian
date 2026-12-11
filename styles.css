@@ -1338,6 +1338,14 @@ span.edh-list-mana-number {
 		animation: edh-opponent-deck-overlay-enter 180ms ease-out both;
 	}
 }
+.edh-opponent-deck-overlay.is-closing {
+	animation: none;
+}
+
+.edh-spotlight-body {
+	min-height: var(--edh-spotlight-min-height, 0px);
+}
+
 @keyframes edh-opponent-deck-overlay-enter {
 	from { opacity: 0; }
 	to { opacity: 1; }

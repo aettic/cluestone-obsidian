@@ -159,9 +159,9 @@ export class GameLogModal extends CluestoneModal {
 		const trash = controls.createEl('button', { cls: 'mod-warning', text: linkedDeck ? 'Remove from deck' : 'Move to trash', attr: { type: 'button' } });
 		trash.onclick = () => {
 			trash.disabled = cancel.disabled = true;
-			const remove = linkedDeck ? this.app.fileManager.processFrontMatter(log.file, fields => {
-				const hidden = fields.hidden_linked_decks as unknown;
-				const entries = Array.isArray(hidden) ? hidden : typeof hidden === 'string' ? [hidden] : [];
+			const remove = linkedDeck ? this.app.fileManager.processFrontMatter(log.file, (fields: Record<string, unknown>) => {
+				const hidden = fields.hidden_linked_decks;
+				const entries: unknown[] = Array.isArray(hidden) ? hidden : typeof hidden === 'string' ? [hidden] : [];
 				fields.hidden_linked_decks = [...new Set([...entries, `[[${linkedDeck}]]`])];
 			}) : this.app.fileManager.trashFile(log.file);
 			void remove.then(() => {

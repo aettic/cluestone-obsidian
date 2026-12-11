@@ -56,8 +56,7 @@ Track life totals at the table and save the result to your game log.
 
 1. Open the command palette and run **Cluestone: Open deck manager**. You can also find the Cluestone home button in the ribbon with the Layers icon.
 2. Select **New deck** and give it a name.
-3. To look up cards and printings, turn on **Scryfall search and images** in **Settings → Cluestone**.
-4. Select **Add card**, search by name or with a query such as `t:dragon f:commander`, then select a result. Use **Browse printings** to pick an exact printing. Set its finish and quantity, then select **Add to deck**.
+3. Select **Add card**, search by name or with a query such as `t:dragon f:commander`, then select a result. Use **Browse printings** to pick an exact printing. Set its finish and quantity, then select **Add to deck**.
 
 Each deck has a folder under `Cluestone/Deck` with a `Decklist.md` and a `Cards` subfolder. The card total includes commanders. You can save work in progress at any deck size.
 
@@ -114,7 +113,7 @@ This action requires Scryfall access. It sends printing IDs and token or game ai
 
 ## Scryfall and privacy
 
-Online access defaults to off. When enabled, searches send your query to the Scryfall API. Importing sends set codes and collector numbers, browsing printings sends the selected card's printing lookup, and card art is downloaded from Scryfall's image CDN into `Cluestone/Assets/Images`. Card faces are loaded on demand and refresh after seven days. Artwork fetched for deck covers refreshes after 30 days when requested through the artwork cache. An older vault copy can still display offline or when a refresh fails. Uncached card and artwork previews stay in memory for up to one hour. Cluestone can reuse those bytes when it saves an image to the vault. Scryfall receives the IP address associated with the requests. Deck names and complete deck lists are stored locally. You can turn off access in the plugin settings and continue viewing cached art and editing saved entries. Card data and images are provided by [Scryfall](https://scryfall.com/).
+Scryfall search and images are enabled by default. When enabled, searches send your query to the Scryfall API. Importing sends set codes and collector numbers, browsing printings sends the selected card's printing lookup, and card art is downloaded from Scryfall's image CDN into `Cluestone/Assets/Images`. Card faces are loaded on demand and refresh after seven days. Artwork fetched for deck covers refreshes after 30 days when requested through the artwork cache. An older vault copy can still display offline or when a refresh fails. Uncached card and artwork previews stay in memory for up to one hour. Cluestone can reuse those bytes when it saves an image to the vault. Scryfall receives the IP address associated with the requests. Deck names and complete deck lists are stored locally. You can turn off access in the plugin settings and continue viewing cached art and editing saved entries. Card data and images are provided by [Scryfall](https://scryfall.com/).
 
 When online access is enabled, Card spotlight and Card details look up the printing’s rarity on Scryfall and request the matching full-color SVG from [MTG Vectors](https://github.com/Investigamer/mtg-vectors). GitHub receives the set code, rarity, and request IP address. Downloaded symbols are saved in `Cluestone/Assets/Images/Set symbols` and reused offline.
 
