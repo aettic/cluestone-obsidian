@@ -1,4 +1,4 @@
-import { Component, setIcon, type App } from 'obsidian';
+import { Component, type App } from 'obsidian';
 import { cardStatuses, gameChangerStatus, setCardStatusIcon, styleCardStatus, type CardStatusFilter } from '../card-status';
 import { manaStats, pipCodes, type Pip } from '../deck-stats';
 import { gameRecord, readDeckGameLogs } from '../game-log';

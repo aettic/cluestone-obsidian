@@ -101,7 +101,7 @@ export class GameLogModal extends CluestoneModal {
 			if (typeof deck !== 'string' || !deck.trim()) continue;
 			const link = /^\[\[(.+?)\]\]$/.exec(deck.trim())?.[1];
 			const [path, alias] = link?.split('|', 2) ?? [];
-			const name = alias || path?.split('/').at(-1)?.replace(/\.md$/i, '') || deck.trim();
+			const name = alias || path?.split('/').pop()?.replace(/\.md$/i, '') || deck.trim();
 			chips.createSpan({ cls: 'edh-deck-tag', text: name });
 		}
 		metadata.before(chips);

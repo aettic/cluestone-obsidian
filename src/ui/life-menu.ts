@@ -14,16 +14,17 @@ type Command = typeof options[number]['action'];
 
 const sectorAngle = 360 / options.length;
 
-function sectorClip(degrees: number): string {
+function sectorPoints(degrees: number): string {
 	const edge = (degrees: number) => {
 		const angle = degrees * Math.PI / 180;
-		return `${50 + 100 * Math.sin(angle)}% ${50 - 100 * Math.cos(angle)}%`;
+		return `${50 + 100 * Math.sin(angle)},${50 - 100 * Math.cos(angle)}`;
 	};
-	return `polygon(50% 50%, ${edge(degrees - sectorAngle / 2 + 0.3)}, ${edge(degrees + sectorAngle / 2 - 0.3)})`;
+	return `50,50 ${edge(degrees - sectorAngle / 2 + 0.3)} ${edge(degrees + sectorAngle / 2 - 0.3)}`;
 }
 
 export function installLifeMenu(board: HTMLElement, seats: HTMLElement, toolbar: HTMLElement, advance: () => void,
 	actions: Partial<Record<Command, () => void>>, canRewind: () => boolean): () => void {
+	board.addClass('edh-life-board-with-next');
 	const next = board.createEl('button', { cls: 'edh-life-next',
 		attr: { type: 'button', 'aria-label': 'Next turn', 'aria-haspopup': 'dialog', 'aria-expanded': 'false' } });
 	setIcon(next, 'arrow-right');
@@ -48,7 +49,10 @@ export function installLifeMenu(board: HTMLElement, seats: HTMLElement, toolbar:
 		const radians = degrees * Math.PI / 180;
 		const x = 50 + 35 * Math.sin(radians);
 		const y = 50 - 35 * Math.cos(radians);
-		option.setCssProps({ '--edh-menu-sector': sectorClip(degrees) });
+		const sector = option.createSvg('svg', { cls: 'edh-life-menu-sector', attr: {
+			viewBox: '0 0 100 100', preserveAspectRatio: 'none', 'aria-hidden': 'true',
+		} });
+		sector.createSvg('polygon', { attr: { points: sectorPoints(degrees) } });
 		const caption = option.createSpan({ cls: 'edh-life-menu-caption' });
 		caption.setCssProps({ '--edh-menu-x': `${x}%`, '--edh-menu-y': `${y}%` });
 		setIcon(caption.createSpan({ attr: { 'aria-hidden': 'true' } }), icon);

@@ -86,13 +86,16 @@ export class DieRoll extends LifeBoardModal {
 		const dice = faces.map(face => {
 			const die = this.dice.createSvg('svg', { cls: 'edh-die-shape', attr: { viewBox: '0 0 100 100' } });
 			die.createSvg('path', { attr: { d: path } });
-			const number = die.createSvg('g', { cls: 'edh-die-number' });
+			const number = die.createSvg('g', { cls: 'edh-die-number is-pending' });
 			number.createSvg('circle', { attr: { cx: '50', cy: '50', r: '23' } });
 			const label = number.createSvg('text', { attr: { x: '50', y: '50', 'dominant-baseline': 'central' } });
-			return { die, label, face };
+			return { die, number, label, face };
 		});
 		const reveal = () => {
-			for (const { label, face } of dice) label.textContent = face;
+			for (const { number, label, face } of dice) {
+				label.textContent = face;
+				number.removeClass('is-pending');
+			}
 			this.result.setText(String(roll));
 		};
 		if (this.modalEl.ownerDocument.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches) {

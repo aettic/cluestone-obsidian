@@ -31,7 +31,7 @@ export function parseCardNote(note: string): Printing {
 	const titleCost = frontTitle === frontName ? '' : frontTitle?.startsWith(`${frontName} `)
 		? frontTitle.slice(frontName.length).trim().match(/^(?:\{[^{}]+\})+$/)?.[0] : undefined;
 	const savedCost = typeof manaCost === 'string' ? manaCost : titleCost;
-	const lastStats = (lines: string[]) => lines.filter(Boolean).at(-1)?.match(/^([\d*+−-]+)\s*\/\s*([\d*+−-]+)$/)?.slice(1).join('/') ?? '';
+	const lastStats = (lines: string[]) => lines.filter(Boolean).pop()?.match(/^([\d*+−-]+)\s*\/\s*([\d*+−-]+)$/)?.slice(1).join('/') ?? '';
 	const backStart = faceNames[1] ? faceLines.findIndex(line => line === faceNames[1] || line.startsWith(`${faceNames[1]} {`)) : -1;
 	const powerToughness = backStart > 0
 		? [lastStats(faceLines.slice(0, backStart)), lastStats(faceLines.slice(backStart))]

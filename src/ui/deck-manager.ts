@@ -511,6 +511,7 @@ export class DeckManager extends ItemView {
 		const { decks, scryfallEnabled } = this.store.data;
 		this.rememberGallerySections(contentEl);
 		contentEl.empty();
+		contentEl.removeClass('has-deck-columns');
 		const deck = decks[this.selected];
 		const create = () => {
 			if (this.busy) return;
@@ -648,6 +649,7 @@ export class DeckManager extends ItemView {
 			return;
 		}
 		this.loadCardRoles(scryfallEnabled);
+		contentEl.addClass('has-deck-columns');
 		const columns = contentEl.createDiv({ cls: 'edh-deck-columns' });
 		const summary = this.addChild(new Component());
 		const cardTargets = new WeakMap<Element, { card: DeckCard; index: number; section: DeckCardSection }>();
@@ -1233,6 +1235,8 @@ export class DeckManager extends ItemView {
 		}
 		renderCards(sidebar, true);
 		showDeckTags(sidebar, deck.tags);
+		columns.toggleClass('has-deck-sidebar', !!notePath ||
+			Array.from(sidebar.children).some(child => child.hasChildNodes()));
 		if (notePath) {
 			const overview = sidebar.createDiv();
 

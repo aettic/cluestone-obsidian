@@ -4,7 +4,7 @@ import { toolbarIcon } from './deck-toolbar';
 import { addDeckCategoryHeading } from './deck-category';
 
 export function maybeboardCardKey(card: DeckCard): string | undefined {
-	return card.notePath?.split('/').at(-1);
+	return card.notePath?.split('/').pop();
 }
 
 export function maybeboardCategory(deck: Deck, card: DeckCard): string | undefined {

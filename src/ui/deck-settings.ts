@@ -23,6 +23,7 @@ export class DeckSettingsModal extends CluestoneModal {
 
 	onOpen(): void {
 		const { app, deck } = this;
+		this.modalEl.addClass('is-deck-settings-form-visible');
 		const form = this.contentEl.createEl('form', { cls: 'edh-deck-settings-form' });
 		const header = form.createDiv({ cls: 'edh-deck-settings-header' });
 		const artworkPreview = header.createDiv({ cls: 'edh-deck-settings-cover' });
@@ -46,7 +47,7 @@ export class DeckSettingsModal extends CluestoneModal {
 			type: 'text', value: deck.name, attr: { required: '', maxlength: '100' },
 		});
 		deckName.oninput = () => title.setText(deckName.value.trim() || deck.name);
-		const overview = fields.createEl('label', { text: 'Overview' }).createEl('textarea', {
+		const overview = fields.createEl('label', { text: 'Overview', cls: 'edh-deck-settings-overview' }).createEl('textarea', {
 			attr: { rows: '4' },
 		});
 		overview.value = deck.overview ?? '';
@@ -64,11 +65,13 @@ export class DeckSettingsModal extends CluestoneModal {
 			event.preventDefault();
 			if (submit.disabled) return;
 			form.hidden = true;
+			this.modalEl.removeClass('is-deck-settings-form-visible');
 			this.setTitle('Deck artwork');
 			const picker = this.contentEl.createDiv({ cls: 'edh-editor' });
 			const back = () => {
 				picker.remove();
 				form.hidden = false;
+				this.modalEl.addClass('is-deck-settings-form-visible');
 				this.setTitle('Deck settings');
 				artworkButton.focus();
 			};

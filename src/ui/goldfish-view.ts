@@ -515,7 +515,8 @@ export class GoldfishView extends ItemView {
 			if (zone === 'battlefield') this.preserveAttachmentPositions(position.zones.battlefield);
 			moveGoldfishCard(position, zone, current, result, bottom);
 			if (result === 'battlefield') {
-				const moved = position.zones.battlefield.at(-1);
+				const { battlefield } = position.zones;
+				const moved = battlefield[battlefield.length - 1];
 				if (!moved) return;
 				if (point) Object.assign(moved, point);
 				if (unlockedRoomDoors !== undefined) moved.unlockedRoomDoors = unlockedRoomDoors;

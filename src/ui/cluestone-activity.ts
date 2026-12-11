@@ -1,4 +1,5 @@
-import { moment, setIcon, type App, type TFile } from 'obsidian';
+import { setIcon, type App, type TFile } from 'obsidian';
+import { localGameDate, parseLocalGameDate } from '../game-dates';
 import type { Deck } from '../decks';
 import { formatGameLogDate, readGameLogs } from '../game-log';
 import { goldfishNotes, readGoldfishRecord } from '../goldfish-notes';
@@ -77,7 +78,7 @@ export async function showCluestoneActivity(
 			const content = tile(deck, session.deck, 'Last finished playtest', 'check', date,
 				() => { void openPlaytest(deck.path, file); });
 			const excerpt = observations.replace(/!?\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,
-				(_match: string, path: string, alias?: string) => alias ?? path.split('/').at(-1) ?? path).replace(/\s+/g, ' ').trim();
+				(_match: string, path: string, alias?: string) => alias ?? path.split('/').pop() ?? path).replace(/\s+/g, ' ').trim();
 			if (excerpt) content.createSpan({ cls: 'edh-cluestone-activity-excerpt', text: excerpt });
 		} });
 	}
@@ -85,9 +86,9 @@ export async function showCluestoneActivity(
 		const { deck, logs } = recentGame;
 		const game = logs[0]!;
 		const name = seatDeck(deck.path)?.name ?? deck.basename;
-		const date = moment(game.date, 'YYYY-MM-DD', true);
-		const created = moment(game.file.stat.ctime);
-		const timestamp = !date.isValid() || date.isSame(created, 'day') ? created.valueOf() : date.valueOf();
+		const created = new Date(game.file.stat.ctime);
+		const date = parseLocalGameDate(game.date);
+		const timestamp = date && game.date !== localGameDate(created) ? date.getTime() : created.getTime();
 		items.push({ timestamp, render: () => tile(deck, name, 'Recent game', 'swords',
 			[formatGameLogDate(game.date), game.opponents.join(', '), game.result].filter(Boolean).join(' · '),
 			() => new GameLogModal(app, name, logs, 0, images).open()) });

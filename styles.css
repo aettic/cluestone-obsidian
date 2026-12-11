@@ -1046,11 +1046,11 @@ span.edh-list-mana-number {
 .edh-manager {
 	container: edh-collection / inline-size;
 }
-.edh-manager:has(> .edh-deck-columns) {
+.edh-manager.has-deck-columns {
 	display: flex;
 	flex-direction: column;
 }
-.edh-manager:has(> .edh-deck-columns) > :not(.edh-deck-columns) {
+.edh-manager.has-deck-columns > :not(.edh-deck-columns) {
 	flex-shrink: 0;
 }
 .edh-deck-columns {
@@ -1114,11 +1114,11 @@ span.edh-list-mana-number {
 	padding: 14px 8px;
 	overflow-wrap: anywhere;
 }
-.edh-deck-columns:not(:has(.edh-deck-sidebar > :not(:empty))) {
+.edh-deck-columns:not(.has-deck-sidebar) {
 	grid-template-columns: minmax(0, 1fr);
 }
-.edh-deck-columns:not(:has(.edh-deck-sidebar > :not(:empty))) > .edh-deck-sidebar-divider,
-.edh-deck-sidebar:not(:has(> :not(:empty))) {
+.edh-deck-columns:not(.has-deck-sidebar) > .edh-deck-sidebar-divider,
+.edh-deck-columns:not(.has-deck-sidebar) > .edh-deck-sidebar {
 	display: none;
 }
 .edh-deck-sidebar h3 {
@@ -1226,14 +1226,13 @@ span.edh-list-mana-number {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(min(100%, 295px), 1fr));
 	align-items: start;
-	column-gap: 16px;
+	gap: 0 16px;
 }
 .edh-opponent-layout {
 	max-inline-size: calc(var(--edh-opponent-columns, 3) * var(--edh-collection-width-per-column));
 	margin-inline: auto;
 }
 .edh-opponent-card-slot {
-	break-inside: avoid;
 	padding-block-end: 16px;
 }
 :is(.edh-opponents-view, .edh-goldfish-view) {
@@ -1919,7 +1918,7 @@ span.edh-list-mana-number {
 	cursor: pointer;
 }
 .is-mobile .edh-record-legend {
-	column-gap: 6px;
+	gap: 4px 6px;
 }
 .edh-record-legend > button {
 	height: auto;
@@ -2397,7 +2396,7 @@ span.edh-list-mana-number {
 	font-size: var(--edh-life-mobile-score-size, clamp(24px, min(9vw, 13cqh), 76px));
 }
 @container (width < 950px) and (height < 700px) {
-	.is-mobile .edh-life-board:has(> .edh-life-next) .edh-life-row
+	.is-mobile .edh-life-board-with-next .edh-life-row
 		> .edh-life-seat:is(:only-child, :nth-child(2):nth-last-child(2))
 		> .edh-life-face > button.edh-life-seat-assignment {
 		/* Grid row one faces the center button even on the rotated seats. */
@@ -2411,14 +2410,14 @@ span.edh-list-mana-number {
 	}
 }
 @container (width < 950px) and (height < 520px) {
-	.is-mobile .edh-life-board:has(> .edh-life-next) .edh-life-row
+	.is-mobile .edh-life-board-with-next .edh-life-row
 		> .edh-life-seat:is(:only-child, :nth-child(2):nth-last-child(2))
 		> .edh-life-face > button.edh-life-seat-assignment {
 		grid-template-columns: minmax(0, max-content) minmax(0, max-content);
-		column-gap: 6px;
+		gap: 0 6px;
 		padding-inline: 9px;
 	}
-	.is-mobile .edh-life-board:has(> .edh-life-next) .edh-life-row
+	.is-mobile .edh-life-board-with-next .edh-life-row
 		> .edh-life-seat:is(:only-child, :nth-child(2):nth-last-child(2))
 		> .edh-life-face > .edh-life-seat-assignment .edh-life-player {
 		overflow: hidden;
@@ -2508,7 +2507,7 @@ span.edh-list-mana-number {
 	height: 100%;
 	padding: 0;
 	border-radius: 0;
-	clip-path: var(--edh-menu-sector);
+	pointer-events: none;
 	color: var(--text-normal);
 	font-size: clamp(10px, 2.4cqw, 14px);
 	background: transparent;
@@ -2518,8 +2517,18 @@ span.edh-list-mana-number {
 	color: var(--text-muted);
 	cursor: default;
 }
-.edh-life-menu > .edh-life-menu-option:focus-visible {
-	background: var(--background-modifier-hover);
+.edh-life-menu-sector {
+	position: absolute;
+	inset: 0;
+	inline-size: 100%;
+	block-size: 100%;
+}
+.edh-life-menu-sector polygon {
+	fill: transparent;
+	pointer-events: fill;
+}
+.edh-life-menu-option:focus-visible .edh-life-menu-sector polygon {
+	fill: var(--background-modifier-hover);
 }
 .edh-life-menu-caption {
 	position: absolute;
@@ -2533,7 +2542,7 @@ span.edh-list-mana-number {
 .edh-life-menu-caption > span:first-child {
 	display: flex;
 }
-.edh-life-menu-option svg {
+.edh-life-menu-caption svg {
 	width: min(clamp(20px, 6cqw, 44px), 9vh);
 	height: min(clamp(20px, 6cqw, 44px), 9vh);
 }
@@ -2689,7 +2698,7 @@ span.edh-list-mana-number {
 	stroke-linecap: round;
 	stroke-linejoin: round;
 }
-.edh-die-number:has(text:empty) {
+.edh-die-number.is-pending {
 	opacity: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -3579,7 +3588,7 @@ body:has(.edh-goldfish-card.is-alt-preview) .tooltip {
 .edh-goldfish-session-mosaic {
 	display: grid;
 	align-items: start;
-	column-gap: 16px;
+	gap: 0 16px;
 }
 .edh-goldfish-session-mosaic > .edh-opponent-card-slot {
 	min-width: 0;
@@ -3601,7 +3610,7 @@ body:has(.edh-goldfish-card.is-alt-preview) .tooltip {
 	.edh-goldfish-session-layout.has-three-groups .edh-goldfish-session-mosaic {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
-	.edh-deck-grid:has(> .edh-deck-stack:nth-child(3):last-child) > .edh-deck-stack {
+	.edh-deck-grid[data-columns="3"] > .edh-deck-stack {
 		flex-basis: calc((var(--edh-three-column-width) - 32px) / 3);
 	}
 }
@@ -3657,7 +3666,7 @@ body:has(.edh-goldfish-card.is-alt-preview) .tooltip {
 	:is(.edh-opponent-mosaic, .edh-goldfish-session-mosaic.edh-goldfish-session-mosaic) {
 		grid-template-columns: minmax(0, 1fr);
 		max-inline-size: none;
-		column-gap: 16px;
+		gap: 0 16px;
 	}
 	.edh-deck-grid {
 		justify-content: flex-start;
@@ -4199,7 +4208,7 @@ img[src*="-scheme-cover.jpg"] {
 	grid-template-columns: 52px minmax(0, 1fr);
 	grid-template-rows: auto auto;
 	align-content: center;
-	column-gap: 10px;
+	gap: 0 10px;
 }
 .edh-search-result-row {
 	position: relative;
@@ -5014,20 +5023,20 @@ button.edh-goldfish-end-action {
 }
 
 
-.edh-deck-settings-modal:has(.edh-deck-settings-form:not([hidden])) {
+.edh-deck-settings-modal.is-deck-settings-form-visible {
 	padding: 0;
 }
-.edh-deck-settings-modal:has(.edh-deck-settings-form:not([hidden])) .modal-header {
+.edh-deck-settings-modal.is-deck-settings-form-visible .modal-header {
 	position: absolute;
 	z-index: 2;
 	inset-block-start: var(--size-4-4);
 	inset-inline: var(--size-4-5) calc(var(--size-4-5) + 32px);
 	pointer-events: none;
 }
-.edh-deck-settings-modal:has(.edh-deck-settings-form:not([hidden])) :is(.modal-title, .modal-close-button) {
+.edh-deck-settings-modal.is-deck-settings-form-visible :is(.modal-title, .modal-close-button) {
 	color: white;
 }
-.edh-deck-settings-modal:has(.edh-deck-settings-form:not([hidden])) .modal-close-button {
+.edh-deck-settings-modal.is-deck-settings-form-visible .modal-close-button {
 	z-index: 3;
 	pointer-events: auto;
 }
@@ -5081,7 +5090,7 @@ button.edh-goldfish-end-action {
 	display: grid;
 	grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr);
 	align-items: center;
-	column-gap: 14px;
+	gap: 0 14px;
 }
 .edh-deck-settings-tags > .edh-deck-tags:not(:empty) {
 	margin-block-start: 8px;
@@ -5094,7 +5103,7 @@ button.edh-goldfish-end-action {
 .edh-deck-settings-fields label > :is(input[type="text"], select) {
 	inline-size: 100%;
 }
-.edh-deck-settings-fields label:has(> textarea) {
+.edh-deck-settings-fields label.edh-deck-settings-overview {
 	align-items: start;
 }
 .edh-deck-settings-fields textarea {

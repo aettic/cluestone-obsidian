@@ -1,5 +1,6 @@
 import defaultGameTemplate from './templates/EDH_Game_Log.md';
-import { moment, TFile, type Vault } from 'obsidian';
+import { TFile, type Vault } from 'obsidian';
+import { localGameDate } from './game-dates';
 import { ensureFolder } from './vault-folders';
 
 const templatePath = 'Assets/Templates/EDH_Game_Log.md';
@@ -13,7 +14,7 @@ export async function createGameNote(vault: Vault, deckPath: string): Promise<TF
 	}
 	const template = vault.getAbstractFileByPath(templatePath);
 
-	const date = moment().format('YYYY-MM-DD');
+	const date = localGameDate();
 	const deck = decklist.parent;
 	const source = template instanceof TFile ? await vault.read(template) : defaultGameTemplate;
 	const note = source.replaceAll(datePlaceholder, () => date)

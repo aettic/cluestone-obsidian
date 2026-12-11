@@ -1,4 +1,5 @@
-import { moment, TFolder, TFile, type App, type Vault } from 'obsidian';
+import { TFolder, TFile, type App, type Vault } from 'obsidian';
+import { parseLocalGameDate } from './game-dates';
 import type { Deck } from './decks';
 import { linkedOpponentDeck } from './opponent-decks';
 import { properties } from './deck-note-format';
@@ -16,14 +17,14 @@ export interface GameLog {
 }
 
 export function formatGameLogDate(date: string): string {
-	const parsed = moment(date, 'YYYY-MM-DD', true);
-	return parsed.isValid() ? parsed.format('ll') : date;
+	const parsed = parseLocalGameDate(date);
+	return parsed?.toLocaleDateString(undefined, { dateStyle: 'medium' }) ?? date;
 }
 
 export function isDeckGameLogPath(path: string): boolean {
 	const parts = path.split('/');
 	return path.startsWith(`${decksFolder}/`) && parts.length === decksFolder.split('/').length + 3
-		&& parts.at(-2) === 'Games' && /\.md$/i.test(path);
+		&& parts[parts.length - 2] === 'Games' && /\.md$/i.test(path);
 }
 
 export async function readGameLogs(vault: Vault, deckPath: string): Promise<GameLog[]> {

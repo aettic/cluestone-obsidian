@@ -111,7 +111,7 @@ In Deck view, expand **Tokens** and select **Identify tokens**. Cluestone checks
 
 This action requires Scryfall access. It sends printing IDs and token or game aid search terms to Scryfall to fetch the artwork and requisite details.
 
-## Scryfall and privacy
+## Network Access and privacy
 
 Scryfall search and images are enabled by default. When enabled, searches send your query to the Scryfall API. Importing sends set codes and collector numbers, browsing printings sends the selected card's printing lookup, and card art is downloaded from Scryfall's image CDN into `Cluestone/Assets/Images`. Card faces are loaded on demand and refresh after seven days. Artwork fetched for deck covers refreshes after 30 days when requested through the artwork cache. An older vault copy can still display offline or when a refresh fails. Uncached card and artwork previews stay in memory for up to one hour. Cluestone can reuse those bytes when it saves an image to the vault. Scryfall receives the IP address associated with the requests. Deck names and complete deck lists are stored locally. You can turn off access in the plugin settings and continue viewing cached art and editing saved entries. Card data and images are provided by [Scryfall](https://scryfall.com/).
 

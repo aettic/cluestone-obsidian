@@ -87,6 +87,7 @@ export function showDeckGallery(container: HTMLElement, app: App, component: Com
 		const count = Math.min(4, Math.max(minimumColumns, Math.floor((width + 16) / 336)));
 		if (count === previousColumns) return;
 		previousColumns = count;
+		grid.dataset.columns = String(count);
 		grid.empty();
 		let offset = 0;
 		for (let column = 0; column < count; column++) {

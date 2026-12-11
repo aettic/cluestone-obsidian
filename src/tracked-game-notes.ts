@@ -1,4 +1,5 @@
-import { moment, stringifyYaml, TFile, type Vault } from 'obsidian';
+import { stringifyYaml, TFile, type Vault } from 'obsidian';
+import { localGameDate } from './game-dates';
 import { properties } from './deck-note-format';
 import type { LifeGame } from './life-game';
 import { seatDeck } from './life-seat-decks';
@@ -30,7 +31,7 @@ export async function saveTrackedGame(vault: Vault, tracked: TrackedGame): Promi
 		const note = await vault.cachedRead(file);
 		if (note.includes(tracked.id) && properties(note).tracker_game_id === tracked.id) return file;
 	}
-	const date = moment().format('YYYY-MM-DD');
+	const date = localGameDate();
 	const seats = tracked.game.life.map((life, index) => {
 		const path = tracked.seatDecks[index] ?? null;
 		const deck = path ? seatDeck(path) : undefined;

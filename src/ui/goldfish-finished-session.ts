@@ -1,4 +1,4 @@
-import { moment, setIcon, type App, type TFile } from 'obsidian';
+import { setIcon, type App, type TFile } from 'obsidian';
 import { goldfishZoneNames, goldfishZones, type GoldfishSession } from '../goldfish';
 import type { ImageCache } from '../image-cache';
 import { showRecapNotes } from './recap-notes';
@@ -10,7 +10,10 @@ export function showFinishedGoldfish(app: App, file: TFile, deckPath: string, im
 	modal.setTitle(session.deck);
 	const { position } = session;
 	const stage = position.phase === 'playing' ? `Turn ${position.life.turn}` : 'Opening hand';
-	modal.contentEl.createEl('p', { text: `Finished · ${stage} · ${moment(session.endedAt).format('lll')}` });
+	const endedAt = Date.parse(session.endedAt ?? '');
+	const date = new Date(Number.isFinite(endedAt) ? endedAt : file.stat.mtime)
+		.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+	modal.contentEl.createEl('p', { text: `Finished · ${stage} · ${date}` });
 
 	const lifeTotals = modal.contentEl.createEl('dl', { cls: 'edh-goldfish-finished-life', attr: { 'aria-label': 'Final life totals' } });
 	const players = [
