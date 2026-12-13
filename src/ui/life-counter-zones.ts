@@ -3,10 +3,13 @@ export function counterZones(face: HTMLElement, label: string, change: (delta: n
 		{ direction: 'down', symbol: '−', action: 'Subtract', delta: -1 },
 		{ direction: 'up', symbol: '+', action: 'Add', delta: 1 },
 	]) {
+		// The whole half of the seat is the button; the symbol is only a hint.
 		const button = face.createEl('button', {
-			cls: `edh-life-zone edh-life-zone-${direction}`, text: symbol,
+			cls: `edh-life-zone edh-life-zone-${direction}`,
 			attr: { type: 'button', 'aria-label': `${action} 1 · ${label}` },
 		});
+		button.createSpan({ cls: 'edh-life-zone-icon', text: symbol, attr: { 'aria-hidden': 'true' } });
+		showPress(button);
 		button.onclick = () => change(delta);
 		if (!holdForTen) continue;
 
@@ -55,4 +58,34 @@ export function bindCounterHold(button: HTMLButtonElement, change: (delta: numbe
 		const keyboardClick = event.detail === 0 && !('pointerType' in event && event.pointerType);
 		if (!repeated || keyboardClick) change(secondary && event.shiftKey ? -primaryDelta : primaryDelta);
 	};
+}
+
+/** Brightens a zone while it is held, and flashes it for quick taps and keyboard presses. */
+function showPress(button: HTMLButtonElement): void {
+	const view = button.ownerDocument.defaultView;
+	if (!view) return;
+	let release: number | undefined;
+	let pressedAt = 0;
+	const press = () => {
+		view.clearTimeout(release);
+		pressedAt = view.performance.now();
+		button.addClass('is-pressed');
+	};
+	const unpress = () => {
+		view.clearTimeout(release);
+		// Keep the highlight long enough to be seen on a quick tap.
+		const left = Math.max(0, 140 - (view.performance.now() - pressedAt));
+		release = view.setTimeout(() => button.removeClass('is-pressed'), left);
+	};
+	button.addEventListener('pointerdown', event => {
+		if (event.isPrimary && (event.button === 0 || event.button === 2)) press();
+	});
+	for (const type of ['pointerup', 'pointercancel', 'lostpointercapture', 'pointerleave'] as const) {
+		button.addEventListener(type, unpress);
+	}
+	button.addEventListener('click', event => {
+		if (event.detail !== 0) return;
+		press();
+		unpress();
+	});
 }
