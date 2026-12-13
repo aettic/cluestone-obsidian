@@ -8,6 +8,7 @@ import type { GalleryGameLogs } from './gallery-widgets';
 import { deckTagKey } from './deck-filters';
 import { showDeckCover } from './deck-cover';
 import { showDeckStatusIcon } from './deck-status-icon';
+import { showMasonryStacks } from './masonry-stacks';
 
 export function showDeckGallery(container: HTMLElement, app: App, component: Component, decks: Deck[], images: ImageCache, records: GalleryGameLogs, select: (index: number) => void, tagFilter: { active?: string; toggle: (tag: string) => void }): void {
 	if (!decks.length) {
@@ -80,27 +81,7 @@ export function showDeckGallery(container: HTMLElement, app: App, component: Com
 		}
 		showDeckCover(cover, app, deck, images);
 	}
-	let previousColumns = 0;
-	const layout = () => {
-		const width = grid.clientWidth;
-		const minimumColumns = width >= 408 ? 2 : 1;
-		const count = Math.min(4, Math.max(minimumColumns, Math.floor((width + 16) / 336)));
-		if (count === previousColumns) return;
-		previousColumns = count;
-		grid.dataset.columns = String(count);
-		grid.empty();
-		let offset = 0;
-		for (let column = 0; column < count; column++) {
-			const stack = grid.createDiv({ cls: 'edh-deck-stack' });
-			const end = offset + Math.ceil((tiles.length - offset) / (count - column));
-			stack.append(...tiles.slice(offset, end));
-			offset = end;
-		}
-	};
-	layout();
-	const observer = new ResizeObserver(layout);
-	observer.observe(grid);
-	component.register(() => observer.disconnect());
+	component.register(showMasonryStacks(grid, tiles));
 }
 
 export function showDeckTags(container: HTMLElement, values?: string[], limit?: number, filter?: { active?: string; toggle: (tag: string) => void }): void {

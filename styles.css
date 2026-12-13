@@ -1223,17 +1223,14 @@ span.edh-list-mana-number {
 	background: var(--background-primary);
 }
 .edh-opponent-mosaic {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(min(100%, 295px), 1fr));
-	align-items: start;
-	gap: 0 16px;
+	gap: 16px;
 }
 .edh-opponent-layout {
 	max-inline-size: calc(var(--edh-opponent-columns, 3) * var(--edh-collection-width-per-column));
 	margin-inline: auto;
 }
 .edh-opponent-card-slot {
-	padding-block-end: 16px;
+	min-width: 0;
 }
 :is(.edh-opponents-view, .edh-goldfish-view) {
 	container: edh-collection / inline-size;
@@ -3586,19 +3583,11 @@ body:has(.edh-goldfish-card.is-alt-preview) .tooltip {
 	container: edh-playtest-sessions / inline-size;
 }
 .edh-goldfish-session-mosaic {
-	display: grid;
-	align-items: start;
-	gap: 0 16px;
-}
-.edh-goldfish-session-mosaic > .edh-opponent-card-slot {
-	min-width: 0;
+	gap: 16px;
 }
 @container edh-collection (min-width: 900px) {
 	.edh-goldfish-view > .edh-goldfish-session-layout.has-two-groups {
 		max-inline-size: 696px;
-	}
-	.edh-goldfish-session-layout.has-two-groups .edh-goldfish-session-mosaic {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 /* Opponent decks fits three 295px tracks with two 16px gutters at 917px. */
@@ -3606,9 +3595,6 @@ body:has(.edh-goldfish-card.is-alt-preview) .tooltip {
 	.edh-goldfish-view > .edh-goldfish-session-layout.has-three-groups {
 		width: 100%;
 		max-inline-size: var(--edh-three-column-width);
-	}
-	.edh-goldfish-session-layout.has-three-groups .edh-goldfish-session-mosaic {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
 	.edh-deck-grid[data-columns="3"] > .edh-deck-stack {
 		flex-basis: calc((var(--edh-three-column-width) - 32px) / 3);
@@ -3663,11 +3649,6 @@ body:has(.edh-goldfish-card.is-alt-preview) .tooltip {
 		max-inline-size: none;
 		margin-inline: var(--edh-toolbar-inline-inset);
 	}
-	:is(.edh-opponent-mosaic, .edh-goldfish-session-mosaic.edh-goldfish-session-mosaic) {
-		grid-template-columns: minmax(0, 1fr);
-		max-inline-size: none;
-		gap: 0 16px;
-	}
 	.edh-deck-grid {
 		justify-content: flex-start;
 	}
@@ -3683,9 +3664,6 @@ body:has(.edh-goldfish-card.is-alt-preview) .tooltip {
 	}
 	.edh-deck-stack {
 		flex-basis: calc((100% - 16px) / 2);
-	}
-	:is(.edh-opponent-mosaic, .edh-goldfish-session-mosaic.edh-goldfish-session-mosaic) {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 

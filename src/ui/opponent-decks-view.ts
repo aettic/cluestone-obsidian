@@ -8,6 +8,7 @@ import { showOpponentDeckDetails, showOpponentLink } from './opponent-deck-row';
 import { OpponentDeckEditor } from './opponent-deck-editor';
 import { deckToolbar, toolbarIcon } from './deck-toolbar';
 import { properties } from '../deck-note-format';
+import { showMasonryStacks } from './masonry-stacks';
 
 export const opponentDecksViewType = 'edh-opponent-decks';
 
@@ -16,6 +17,7 @@ export class OpponentDecksView extends ItemView {
 	private request = 0;
 	private dialog?: Modal;
 	private deckActions?: { tile: HTMLElement; close: (restoreFocus?: boolean) => void };
+	private stopMasonry?: () => void;
 
 	constructor(leaf: WorkspaceLeaf, private api: Scryfall, private images: ImageCache, private online: () => boolean,
 		private openHome: () => Promise<void>, private openLifeTracker: () => Promise<void>,
@@ -42,6 +44,8 @@ export class OpponentDecksView extends ItemView {
 		this.active = false;
 		this.dialog?.close();
 		this.deckActions?.close();
+		this.stopMasonry?.();
+		this.stopMasonry = undefined;
 		this.contentEl.empty();
 		this.contentEl.removeClass('edh-opponents-view');
 	}
@@ -51,6 +55,8 @@ export class OpponentDecksView extends ItemView {
 		const request = ++this.request;
 		const { contentEl } = this;
 		this.deckActions?.close();
+		this.stopMasonry?.();
+		this.stopMasonry = undefined;
 		contentEl.empty();
 		const edit = (original?: { file: TFile; note: string }, defaultOwner?: string) => {
 			this.dialog = new OpponentDeckEditor(this.app, this.api, this.images, this.online(),
@@ -85,7 +91,7 @@ export class OpponentDecksView extends ItemView {
 			return;
 		}
 		status.empty();
-		const mosaic = layout.createDiv({ cls: 'edh-opponent-mosaic' });
+		const mosaic = layout.createDiv({ cls: 'edh-opponent-mosaic edh-deck-grid' });
 		const ownerCount = new Set(notes.map(({ file }) => file.parent?.path)).size;
 		layout.setCssProps({ '--edh-opponent-columns': String(Math.min(3, ownerCount)) });
 		let owner = '';
@@ -119,6 +125,7 @@ export class OpponentDecksView extends ItemView {
 			showOpponentDeckDetails(this.app, row, details, file, deck, linked.length
 				? () => linkedDeckArtwork(this.app, linked, this.images, this.api, this.online) : undefined, title);
 		}
+		this.stopMasonry = showMasonryStacks(mosaic, Array.from(mosaic.children) as HTMLElement[], Math.min(3, ownerCount));
 		const legacyNotes = notes.filter(note => note.hasTags);
 		void Promise.allSettled(legacyNotes.map(({ file }) =>
 			this.app.fileManager.processFrontMatter(file, (fields: Record<string, unknown>) => { delete fields.tags; }))).then(results => {

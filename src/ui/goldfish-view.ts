@@ -56,6 +56,7 @@ export class GoldfishView extends ItemView {
 	private combatModal?: CluestoneModal;
 	private sessionDeck?: Deck;
 	private linkedTracker?: LifeTracker;
+	private stopSessionMasonry?: () => void;
 	private linkingTracker = false;
 	private readonly lifeLink: PlaytestLifeLink = {
 		session: () => this.session,
@@ -110,6 +111,8 @@ export class GoldfishView extends ItemView {
 		this.cancelAttachmentTarget?.();
 		this.active = false;
 		this.combatModal?.close();
+		this.stopSessionMasonry?.();
+		this.stopSessionMasonry = undefined;
 		this.selectingAttackers = false;
 		this.linkedTracker?.unlinkPlaytest(this.lifeLink);
 		this.linkedTracker = undefined;
@@ -146,9 +149,11 @@ export class GoldfishView extends ItemView {
 		this.selectedBattlefield.clear();
 		this.selectingAttackers = false;
 		this.combatModal?.close();
+		this.stopSessionMasonry?.();
+		this.stopSessionMasonry = undefined;
 		this.contentEl.empty();
 		this.createToolbar();
-		showGoldfishSessions(this.contentEl, this.app, this.images, this.loadDeck, (deckPath, file) => {
+		this.stopSessionMasonry = showGoldfishSessions(this.contentEl, this.app, this.images, this.loadDeck, (deckPath, file) => {
 			void this.openSavedSession(deckPath, file);
 		}, deckPath => this.confirmNewGame(deckPath), (file, deckName, date) => this.confirmDeleteSession(file, deckName, date));
 	}

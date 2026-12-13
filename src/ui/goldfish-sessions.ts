@@ -5,13 +5,14 @@ import type { Deck } from '../decks';
 import type { ImageCache } from '../image-cache';
 import { showDeckCover } from './deck-cover';
 import { toolbarIcon } from './deck-toolbar';
+import { showMasonryStacks } from './masonry-stacks';
 
 export function showGoldfishSessions(
 	container: HTMLElement, app: App, images: ImageCache, loadDeck: (path: string) => Promise<Deck | undefined>,
 	resume: (deckPath: string, file: TFile) => void,
 	start: (deckPath: string) => void,
 	remove: (file: TFile, deckName: string, date: string) => void,
-): void {
+): () => void {
 	const { vault } = app;
 	const groups = seatDeckFiles(vault).own.flatMap(deck => {
 		const sessions = goldfishNotes(vault, deck.path);
@@ -23,11 +24,14 @@ export function showGoldfishSessions(
 	layout.createEl('h3', { cls: 'edh-collection-label', text: 'Playtest sessions' });
 	if (!groups.length) {
 		layout.createEl('p', { text: 'No playtest sessions yet.' });
-		return;
+		return () => {};
 	}
-	const mosaic = layout.createDiv({ cls: 'edh-goldfish-session-mosaic' });
+	const mosaic = layout.createDiv({ cls: 'edh-goldfish-session-mosaic edh-deck-grid' });
+	const tiles: HTMLElement[] = [];
 	for (const { deck, sessions } of groups) {
-		const group = mosaic.createDiv({ cls: 'edh-opponent-card-slot' }).createEl('section', { cls: 'edh-opponent-card' });
+		const tile = mosaic.createDiv({ cls: 'edh-opponent-card-slot' });
+		tiles.push(tile);
+		const group = tile.createEl('section', { cls: 'edh-opponent-card' });
 		const deckName = seatDeck(deck.path)?.name ?? deck.basename;
 		const header = group.createDiv({ cls: 'edh-opponent-card-header' });
 		const artwork = header.createSpan({ cls: 'edh-goldfish-session-art', attr: { 'aria-hidden': 'true' } });
@@ -69,4 +73,5 @@ export function showGoldfishSessions(
 			}).catch(() => { if (row.isConnected) turn.setText('Session unavailable'); });
 		}
 	}
+	return showMasonryStacks(mosaic, tiles, 3);
 }
